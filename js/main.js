@@ -6,6 +6,24 @@
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){closeMenu();menu.focus();}});
  document.addEventListener('pointerdown',e=>{if(nav.classList.contains('open')&&!nav.contains(e.target)&&!menu.contains(e.target))closeMenu();});
 
+ const head=document.getElementById('site-head');
+ function updateHead(){
+  if(!head)return;
+  head.classList.toggle('is-scrolled',window.scrollY>60);
+ }
+ updateHead();
+ window.addEventListener('scroll',updateHead,{passive:true});
+
+ const fab=document.getElementById('mobile-call-fab');
+ const contact=document.getElementById('contact');
+ if(fab&&contact&&'IntersectionObserver'in window){
+  const fabObs=new IntersectionObserver((entries)=>{
+   for(const entry of entries){
+    fab.classList.toggle('is-hidden',entry.isIntersecting);
+   }
+  },{threshold:0.05});
+  fabObs.observe(contact);
+ }
 })();
 // Entrées discrètes des contenus au défilement, sans masquer le site en cas de JS désactivé.
 (()=>{
