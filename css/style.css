@@ -1261,3 +1261,19 @@ body.subpage .site-head{
   .mobile-call-fab:hover,.mobile-call-fab:focus-visible{background:#0d335b}
   .mobile-call-fab.is-hidden{opacity:0;transform:translateY(12px);pointer-events:none}
 }
+
+/* Retouches : bleu marine plus clair sur « Mon approche » + pied de page, et médaillon hero ~23% plus compact */
+.approach{
+  background:linear-gradient(180deg, #18364f 0%, #14324c 100%);
+}
+.site-footer{
+  background:linear-gradient(180deg, #14324c 0%, #12324e 100%);
+}
+.signature-emblem{width:60%}
+.signature-circle{width:86%;right:-8%;top:22%}
+@media(max-width:550px){
+  .hero-main{padding-bottom:205px}
+  .hero-signature{height:175px}
+  .signature-circle{width:240px;top:-16px;right:-45px}
+  .signature-emblem{width:116px;right:27px;top:16px}
+}
