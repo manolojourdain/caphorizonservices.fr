@@ -1277,3 +1277,18 @@ body.subpage .site-head{
   .signature-circle{width:240px;top:-16px;right:-45px}
   .signature-emblem{width:116px;right:27px;top:16px}
 }
+
+/* Section Mon approche : italique et bouton « Parlons de votre quotidien » en --orange-bright (#f28c28) */
+.approach-copy .editorial-heading i{color:var(--orange-bright)}
+.approach .pill-arrow{
+  padding:14px 24px;
+  background:transparent;
+  border:1px solid var(--orange-bright);
+  color:var(--orange-bright);
+}
+.approach .pill-arrow:hover,
+.approach .pill-arrow:focus-visible{
+  background:var(--orange-bright);
+  border-color:var(--orange-bright);
+  color:#092747;
+}
