@@ -61,8 +61,8 @@
 
  form.addEventListener('submit',async e=>{
   e.preventDefault();
-  const honey=form.querySelector('input[name="_honey"]');
-  if(honey&&honey.value.trim()!=='')return;
+  const botcheck=form.querySelector('input[name="botcheck"]');
+  if(botcheck&&botcheck.checked)return;
 
   if(submitBtn){
    submitBtn.disabled=true;
@@ -74,13 +74,17 @@
   }
 
   try{
-   const res=await fetch('https://formsubmit.co/ajax/caphorizonservices@gmail.com',{
+   const payload=Object.fromEntries(new FormData(form).entries());
+   const res=await fetch('https://api.web3forms.com/submit',{
     method:'POST',
-    headers:{Accept:'application/json'},
-    body:new FormData(form)
+    headers:{
+     'Content-Type':'application/json',
+     Accept:'application/json'
+    },
+    body:JSON.stringify(payload)
    });
    const data=await res.json().catch(()=>({}));
-   if(!res.ok||data.success==='false'||data.success===false){
+   if(!res.ok||data.success!==true){
     throw new Error(data.message||'Erreur lors de l’envoi.');
    }
    form.reset();

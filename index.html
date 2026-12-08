@@ -146,12 +146,11 @@
     <a class="contact-email" href="mailto:caphorizonservices@gmail.com">caphorizonservices@gmail.com</a>
     <p class="location">Cap Horizon Services · par Patricia · Vannes et ses environs</p>
   </div>
-  <form class="contact-direct premium-form" id="contact-form" action="https://formsubmit.co/caphorizonservices@gmail.com" method="POST">
-    <input type="hidden" name="_subject" value="Nouveau message — Cap Horizon Services">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_captcha" value="false">
-    <input type="hidden" name="_next" value="https://caphorizonservices.fr/merci.html">
-    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <form class="contact-direct premium-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="c01e9fa2-521c-4bc6-ae46-660e83a22513">
+    <input type="hidden" name="subject" value="Nouveau message depuis caphorizonservices.fr">
+    <input type="hidden" name="from_name" value="Site Cap Horizon Services">
+    <input type="checkbox" name="botcheck" style="display:none">
     <p class="direct-kicker">UN ÉCHANGE DIRECT</p><h3>Parlons de vos besoins.</h3>
     <label for="nom">Votre nom</label><input id="nom" name="nom" autocomplete="name" required maxlength="120">
     <label for="telephone">Votre téléphone</label><input id="telephone" name="telephone" type="tel" autocomplete="tel" required maxlength="30">
