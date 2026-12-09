@@ -1292,3 +1292,8 @@ body.subpage .site-head{
   border-color:var(--orange-bright);
   color:#092747;
 }
+
+@media (max-width:830px){
+  .site-head .nav-shell:not(.open),
+  .site-head .nav-shell:not(.open):hover{display:none !important}
+}
